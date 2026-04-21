@@ -1,54 +1,180 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Green Day Song Ranker Stable</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Day Song Ranker Lite</title>
 <style>
-:root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2430;--text:#eef3f8;--muted:#a9b4c2;--line:#2a3444;--accent:#76db63;--accent2:#4ab653;}
-*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(180deg,#0b0f14 0%,#111824 100%)}
-.wrap{max-width:1180px;margin:0 auto;padding:24px} h1{margin:0 0 10px;font-size:34px} .sub{color:var(--muted);line-height:1.5;max-width:900px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px} .badge{padding:8px 12px;border-radius:999px;font-size:13px;background:rgba(118,219,99,.11);border:1px solid rgba(118,219,99,.3);color:#dbffd1}
-.panel{margin-top:20px;background:rgba(21,27,36,.95);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.topstats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px} .stat{background:#10161f;border:1px solid var(--line);border-radius:16px;padding:16px}
-.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px} .value{font-size:30px;font-weight:800} .small{color:var(--muted);font-size:13px;line-height:1.5}
-.progress{margin-top:10px;height:12px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:#0b0f14} .progress>div{height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .2s ease}
-.matchup{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .card{background:linear-gradient(180deg,var(--panel2),#151d28);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
-.song{font-size:30px;font-weight:800;line-height:1.12;margin-bottom:12px} .meta{color:var(--muted);font-size:14px;line-height:1.5} .pick{width:100%;padding:16px 18px;border:none;cursor:pointer;border-radius:14px;font-size:18px;font-weight:800;color:#071108;background:linear-gradient(180deg,#94f27f,#69d651)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px} .actions button{background:#10161f;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.lower{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:22px} .list{background:#10161f;border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:640px}
-.row{display:grid;grid-template-columns:58px 1fr 170px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #20293a} .row:last-child{border-bottom:none} .album{text-align:right;color:var(--muted);font-size:13px}
-.sidebox{background:#10161f;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px} .done{display:none;margin-top:16px;padding:16px;border-radius:16px;background:rgba(118,219,99,.09);border:1px solid rgba(118,219,99,.3)} .done.show{display:block}
-@media(max-width:980px){.topstats,.matchup,.lower{grid-template-columns:1fr}.row{grid-template-columns:50px 1fr}.album{text-align:left;grid-column:2}}
-</style></head><body><div class="wrap"><h1>Green Day Song Ranker</h1><div class="sub">Stable version. Pick whichever song you prefer. This version uses a simpler one-step-at-a-time insertion flow so it should not freeze or crash partway through.</div>
-<div class="badges"><div class="badge">198 songs loaded</div><div class="badge">Simpler stable comparison flow</div><div class="badge">Auto-save enabled</div><div class="badge">Choose-this-song buttons</div></div>
-<div class="panel"><div class="topstats"><div class="stat"><div class="label">Progress</div><div class="value" id="progressText">0%</div><div class="progress"><div id="progressFill"></div></div><div class="small" id="progressDetail">Ready to start.</div></div><div class="stat"><div class="label">Comparisons</div><div class="value" id="compareCount">0</div><div class="small">This version uses more comparisons, but it is sturdier.</div></div><div class="stat"><div class="label">Songs placed</div><div class="value" id="placedCount">0 / 198</div><div class="small" id="currentStatus">Not started yet.</div></div></div>
-<div class="matchup"><div class="card"><div><div class="song" id="leftSong">Loading…</div><div class="meta" id="leftMeta"></div></div><button class="pick" id="leftPick">Choose this song</button></div><div class="card"><div><div class="song" id="rightSong">Loading…</div><div class="meta" id="rightMeta"></div></div><button class="pick" id="rightPick">Choose this song</button></div></div>
-<div class="actions"><button id="undoBtn">Undo last choice</button><button id="restartBtn">Restart</button><button id="exportTxtBtn">Export TXT</button><button id="exportJsonBtn">Export JSON</button></div><div class="done" id="doneBox"><strong>Ranking complete.</strong> Your full list is finished and saved in the browser.</div>
-<div class="lower"><div class="list" id="rankingList"></div><div><div class="sidebox"><h3>Albums loaded</h3><div class="small" id="albumInfo"></div></div><div class="sidebox"><h3>How this version differs</h3><div class="small">Instead of using a more complex search inside the ranking, this one walks upward through your list one comparison at a time until it finds the right spot. It is slower, but much less likely to break.</div></div></div></div></div></div>
+:root{--bg:#0b1016;--panel:#141b24;--panel2:#1b2530;--text:#edf3f7;--muted:#a8b4c1;--line:#293445;--accent:#8ef27b;--accent2:#66d552}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0a0f14,#101722);color:var(--text)}
+.wrap{max-width:1000px;margin:0 auto;padding:24px}
+h1{margin:0 0 10px;font-size:34px}
+.sub{color:var(--muted);line-height:1.5;max-width:860px}
+.panel{margin-top:18px;background:rgba(20,27,36,.96);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#10161e;border:1px solid var(--line);border-radius:14px;padding:14px}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.value{font-size:28px;font-weight:800}
+.matchup{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.card{background:linear-gradient(180deg,var(--panel2),#15202b);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.song{font-size:30px;font-weight:800;line-height:1.12;margin-bottom:12px}
+.meta{color:var(--muted);font-size:14px;line-height:1.5}
+.pick{width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;color:#061008;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions button{background:#10161e;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.note{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
+.output{margin-top:18px;display:none}
+.output.show{display:block}
+textarea{width:100%;min-height:420px;background:#0f141b;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+.done{display:none;margin-top:16px;padding:16px;border-radius:14px;background:rgba(102,213,82,.10);border:1px solid rgba(102,213,82,.28)}
+.done.show{display:block}
+@media (max-width:900px){.stats,.matchup{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Green Day Song Ranker Lite</h1>
+  <div class="sub">This stripped-down version avoids the heavy stuff that was likely causing the freezes. No live full-list rendering, no auto-save every click, and only a simple manual save/load.</div>
+  <div class="panel">
+    <div class="stats">
+      <div class="stat"><div class="label">Songs</div><div class="value">198</div></div>
+      <div class="stat"><div class="label">Placed</div><div class="value" id="placed">0</div></div>
+      <div class="stat"><div class="label">Comparisons</div><div class="value" id="comparisons">0</div></div>
+      <div class="stat"><div class="label">Progress</div><div class="value" id="progress">0%</div></div>
+    </div>
+    <div class="matchup">
+      <div class="card">
+        <div><div class="song" id="leftSong">Loading…</div><div class="meta" id="leftMeta"></div></div>
+        <button class="pick" id="leftPick">Choose this song</button>
+      </div>
+      <div class="card">
+        <div><div class="song" id="rightSong">Loading…</div><div class="meta" id="rightMeta"></div></div>
+        <button class="pick" id="rightPick">Choose this song</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="showBtn">Show current ranking</button>
+      <button id="saveBtn">Save progress</button>
+      <button id="loadBtn">Load saved progress</button>
+      <button id="exportBtn">Export ranking</button>
+      <button id="restartBtn">Restart</button>
+    </div>
+    <div class="done" id="doneBox"><strong>Done.</strong> Your ranking is complete.</div>
+    <div class="note" id="statusText">Starting up…</div>
+    <div class="output" id="outputWrap"><textarea id="outputBox" readonly></textarea></div>
+  </div>
+</div>
 <script>
 const SONGS = [{"album": "39/Smooth", "song": "Going to Pasalacqua", "id": "39/Smooth|||Going to Pasalacqua"}, {"album": "39/Smooth", "song": "16", "id": "39/Smooth|||16"}, {"album": "39/Smooth", "song": "Road to Acceptance", "id": "39/Smooth|||Road to Acceptance"}, {"album": "39/Smooth", "song": "Rest", "id": "39/Smooth|||Rest"}, {"album": "39/Smooth", "song": "Disappearing Boy", "id": "39/Smooth|||Disappearing Boy"}, {"album": "39/Smooth", "song": "Green Day", "id": "39/Smooth|||Green Day"}, {"album": "39/Smooth", "song": "Only of You", "id": "39/Smooth|||Only of You"}, {"album": "39/Smooth", "song": "The One I Want", "id": "39/Smooth|||The One I Want"}, {"album": "39/Smooth", "song": "I Was There", "id": "39/Smooth|||I Was There"}, {"album": "39/Smooth", "song": "Dry Ice", "id": "39/Smooth|||Dry Ice"}, {"album": "Kerplunk", "song": "2000 Light Years Away", "id": "Kerplunk|||2000 Light Years Away"}, {"album": "Kerplunk", "song": "One for the Razorbacks", "id": "Kerplunk|||One for the Razorbacks"}, {"album": "Kerplunk", "song": "Welcome to Paradise", "id": "Kerplunk|||Welcome to Paradise"}, {"album": "Kerplunk", "song": "Christie Road", "id": "Kerplunk|||Christie Road"}, {"album": "Kerplunk", "song": "Private Ale", "id": "Kerplunk|||Private Ale"}, {"album": "Kerplunk", "song": "Dominated Love Slave", "id": "Kerplunk|||Dominated Love Slave"}, {"album": "Kerplunk", "song": "One of My Lies", "id": "Kerplunk|||One of My Lies"}, {"album": "Kerplunk", "song": "80", "id": "Kerplunk|||80"}, {"album": "Kerplunk", "song": "Android", "id": "Kerplunk|||Android"}, {"album": "Kerplunk", "song": "No One Knows", "id": "Kerplunk|||No One Knows"}, {"album": "Kerplunk", "song": "Who Wrote Holden Caulfield?", "id": "Kerplunk|||Who Wrote Holden Caulfield?"}, {"album": "Kerplunk", "song": "Words I Might Have Ate", "id": "Kerplunk|||Words I Might Have Ate"}, {"album": "Kerplunk", "song": "Sweet Children", "id": "Kerplunk|||Sweet Children"}, {"album": "Kerplunk", "song": "Best Thing in Town", "id": "Kerplunk|||Best Thing in Town"}, {"album": "Dookie", "song": "Burnout", "id": "Dookie|||Burnout"}, {"album": "Dookie", "song": "Having a Blast", "id": "Dookie|||Having a Blast"}, {"album": "Dookie", "song": "Chump", "id": "Dookie|||Chump"}, {"album": "Dookie", "song": "Longview", "id": "Dookie|||Longview"}, {"album": "Dookie", "song": "Welcome to Paradise", "id": "Dookie|||Welcome to Paradise"}, {"album": "Dookie", "song": "Pulling Teeth", "id": "Dookie|||Pulling Teeth"}, {"album": "Dookie", "song": "Basket Case", "id": "Dookie|||Basket Case"}, {"album": "Dookie", "song": "She", "id": "Dookie|||She"}, {"album": "Dookie", "song": "Sassafras Roots", "id": "Dookie|||Sassafras Roots"}, {"album": "Dookie", "song": "When I Come Around", "id": "Dookie|||When I Come Around"}, {"album": "Dookie", "song": "Coming Clean", "id": "Dookie|||Coming Clean"}, {"album": "Dookie", "song": "Emenius Sleepus", "id": "Dookie|||Emenius Sleepus"}, {"album": "Dookie", "song": "In the End", "id": "Dookie|||In the End"}, {"album": "Dookie", "song": "F.O.D.", "id": "Dookie|||F.O.D."}, {"album": "Dookie", "song": "All by Myself", "id": "Dookie|||All by Myself"}, {"album": "Insomniac", "song": "Armatage Shanks", "id": "Insomniac|||Armatage Shanks"}, {"album": "Insomniac", "song": "Brat", "id": "Insomniac|||Brat"}, {"album": "Insomniac", "song": "Stuck with Me", "id": "Insomniac|||Stuck with Me"}, {"album": "Insomniac", "song": "Geek Stink Breath", "id": "Insomniac|||Geek Stink Breath"}, {"album": "Insomniac", "song": "No Pride", "id": "Insomniac|||No Pride"}, {"album": "Insomniac", "song": "Bab’s Uvula Who?", "id": "Insomniac|||Bab’s Uvula Who?"}, {"album": "Insomniac", "song": "86", "id": "Insomniac|||86"}, {"album": "Insomniac", "song": "Panic Song", "id": "Insomniac|||Panic Song"}, {"album": "Insomniac", "song": "Stuart and the Ave.", "id": "Insomniac|||Stuart and the Ave."}, {"album": "Insomniac", "song": "Brain Stew", "id": "Insomniac|||Brain Stew"}, {"album": "Insomniac", "song": "Jaded", "id": "Insomniac|||Jaded"}, {"album": "Insomniac", "song": "Westbound Sign", "id": "Insomniac|||Westbound Sign"}, {"album": "Insomniac", "song": "Tight Wad Hill", "id": "Insomniac|||Tight Wad Hill"}, {"album": "Insomniac", "song": "Walking Contradiction", "id": "Insomniac|||Walking Contradiction"}, {"album": "Nimrod", "song": "Nice Guys Finish Last", "id": "Nimrod|||Nice Guys Finish Last"}, {"album": "Nimrod", "song": "Hitchin’ a Ride", "id": "Nimrod|||Hitchin’ a Ride"}, {"album": "Nimrod", "song": "The Grouch", "id": "Nimrod|||The Grouch"}, {"album": "Nimrod", "song": "Redundant", "id": "Nimrod|||Redundant"}, {"album": "Nimrod", "song": "Scattered", "id": "Nimrod|||Scattered"}, {"album": "Nimrod", "song": "All the Time", "id": "Nimrod|||All the Time"}, {"album": "Nimrod", "song": "Worry Rock", "id": "Nimrod|||Worry Rock"}, {"album": "Nimrod", "song": "Platypus (I Hate You)", "id": "Nimrod|||Platypus (I Hate You)"}, {"album": "Nimrod", "song": "Uptight", "id": "Nimrod|||Uptight"}, {"album": "Nimrod", "song": "Last Ride In", "id": "Nimrod|||Last Ride In"}, {"album": "Nimrod", "song": "Jinx", "id": "Nimrod|||Jinx"}, {"album": "Nimrod", "song": "Haushinka", "id": "Nimrod|||Haushinka"}, {"album": "Nimrod", "song": "Walking Alone", "id": "Nimrod|||Walking Alone"}, {"album": "Nimrod", "song": "Reject", "id": "Nimrod|||Reject"}, {"album": "Nimrod", "song": "Take Back", "id": "Nimrod|||Take Back"}, {"album": "Nimrod", "song": "King for a Day", "id": "Nimrod|||King for a Day"}, {"album": "Nimrod", "song": "Good Riddance (Time of Your Life)", "id": "Nimrod|||Good Riddance (Time of Your Life)"}, {"album": "Nimrod", "song": "Prosthetic Head", "id": "Nimrod|||Prosthetic Head"}, {"album": "Warning", "song": "Warning", "id": "Warning|||Warning"}, {"album": "Warning", "song": "Blood, Sex and Booze", "id": "Warning|||Blood, Sex and Booze"}, {"album": "Warning", "song": "Church on Sunday", "id": "Warning|||Church on Sunday"}, {"album": "Warning", "song": "Fashion Victim", "id": "Warning|||Fashion Victim"}, {"album": "Warning", "song": "Castaway", "id": "Warning|||Castaway"}, {"album": "Warning", "song": "Misery", "id": "Warning|||Misery"}, {"album": "Warning", "song": "Deadbeat Holiday", "id": "Warning|||Deadbeat Holiday"}, {"album": "Warning", "song": "Hold On", "id": "Warning|||Hold On"}, {"album": "Warning", "song": "Jackass", "id": "Warning|||Jackass"}, {"album": "Warning", "song": "Waiting", "id": "Warning|||Waiting"}, {"album": "Warning", "song": "Minority", "id": "Warning|||Minority"}, {"album": "Warning", "song": "Macy’s Day Parade", "id": "Warning|||Macy’s Day Parade"}, {"album": "American Idiot", "song": "American Idiot", "id": "American Idiot|||American Idiot"}, {"album": "American Idiot", "song": "Jesus of Suburbia", "id": "American Idiot|||Jesus of Suburbia"}, {"album": "American Idiot", "song": "Holiday", "id": "American Idiot|||Holiday"}, {"album": "American Idiot", "song": "Boulevard of Broken Dreams", "id": "American Idiot|||Boulevard of Broken Dreams"}, {"album": "American Idiot", "song": "Are We the Waiting", "id": "American Idiot|||Are We the Waiting"}, {"album": "American Idiot", "song": "St. Jimmy", "id": "American Idiot|||St. Jimmy"}, {"album": "American Idiot", "song": "Give Me Novacaine", "id": "American Idiot|||Give Me Novacaine"}, {"album": "American Idiot", "song": "She’s a Rebel", "id": "American Idiot|||She’s a Rebel"}, {"album": "American Idiot", "song": "Extraordinary Girl", "id": "American Idiot|||Extraordinary Girl"}, {"album": "American Idiot", "song": "Letterbomb", "id": "American Idiot|||Letterbomb"}, {"album": "American Idiot", "song": "Wake Me Up When September Ends", "id": "American Idiot|||Wake Me Up When September Ends"}, {"album": "American Idiot", "song": "Homecoming", "id": "American Idiot|||Homecoming"}, {"album": "American Idiot", "song": "Whatsername", "id": "American Idiot|||Whatsername"}, {"album": "21st Century Breakdown", "song": "Song of the Century", "id": "21st Century Breakdown|||Song of the Century"}, {"album": "21st Century Breakdown", "song": "21st Century Breakdown", "id": "21st Century Breakdown|||21st Century Breakdown"}, {"album": "21st Century Breakdown", "song": "Know Your Enemy", "id": "21st Century Breakdown|||Know Your Enemy"}, {"album": "21st Century Breakdown", "song": "¡Viva la Gloria!", "id": "21st Century Breakdown|||¡Viva la Gloria!"}, {"album": "21st Century Breakdown", "song": "Before the Lobotomy", "id": "21st Century Breakdown|||Before the Lobotomy"}, {"album": "21st Century Breakdown", "song": "Christian’s Inferno", "id": "21st Century Breakdown|||Christian’s Inferno"}, {"album": "21st Century Breakdown", "song": "Last Night on Earth", "id": "21st Century Breakdown|||Last Night on Earth"}, {"album": "21st Century Breakdown", "song": "East Jesus Nowhere", "id": "21st Century Breakdown|||East Jesus Nowhere"}, {"album": "21st Century Breakdown", "song": "Peacemaker", "id": "21st Century Breakdown|||Peacemaker"}, {"album": "21st Century Breakdown", "song": "Last of the American Girls", "id": "21st Century Breakdown|||Last of the American Girls"}, {"album": "21st Century Breakdown", "song": "Murder City", "id": "21st Century Breakdown|||Murder City"}, {"album": "21st Century Breakdown", "song": "¿Viva la Gloria? (Little Girl)", "id": "21st Century Breakdown|||¿Viva la Gloria? (Little Girl)"}, {"album": "21st Century Breakdown", "song": "Restless Heart Syndrome", "id": "21st Century Breakdown|||Restless Heart Syndrome"}, {"album": "21st Century Breakdown", "song": "Horseshoes and Handgrenades", "id": "21st Century Breakdown|||Horseshoes and Handgrenades"}, {"album": "21st Century Breakdown", "song": "The Static Age", "id": "21st Century Breakdown|||The Static Age"}, {"album": "21st Century Breakdown", "song": "21 Guns", "id": "21st Century Breakdown|||21 Guns"}, {"album": "21st Century Breakdown", "song": "American Eulogy", "id": "21st Century Breakdown|||American Eulogy"}, {"album": "21st Century Breakdown", "song": "See the Light", "id": "21st Century Breakdown|||See the Light"}, {"album": "¡Uno!", "song": "Nuclear Family", "id": "¡Uno!|||Nuclear Family"}, {"album": "¡Uno!", "song": "Stay the Night", "id": "¡Uno!|||Stay the Night"}, {"album": "¡Uno!", "song": "Carpe Diem", "id": "¡Uno!|||Carpe Diem"}, {"album": "¡Uno!", "song": "Let Yourself Go", "id": "¡Uno!|||Let Yourself Go"}, {"album": "¡Uno!", "song": "Kill the DJ", "id": "¡Uno!|||Kill the DJ"}, {"album": "¡Uno!", "song": "Fell for You", "id": "¡Uno!|||Fell for You"}, {"album": "¡Uno!", "song": "Loss of Control", "id": "¡Uno!|||Loss of Control"}, {"album": "¡Uno!", "song": "Troublemaker", "id": "¡Uno!|||Troublemaker"}, {"album": "¡Uno!", "song": "Angel Blue", "id": "¡Uno!|||Angel Blue"}, {"album": "¡Uno!", "song": "Sweet 16", "id": "¡Uno!|||Sweet 16"}, {"album": "¡Uno!", "song": "Rusty James", "id": "¡Uno!|||Rusty James"}, {"album": "¡Uno!", "song": "Oh Love", "id": "¡Uno!|||Oh Love"}, {"album": "¡Dos!", "song": "See You Tonight", "id": "¡Dos!|||See You Tonight"}, {"album": "¡Dos!", "song": "Fuck Time", "id": "¡Dos!|||Fuck Time"}, {"album": "¡Dos!", "song": "Stop When the Red Lights Flash", "id": "¡Dos!|||Stop When the Red Lights Flash"}, {"album": "¡Dos!", "song": "Lazy Bones", "id": "¡Dos!|||Lazy Bones"}, {"album": "¡Dos!", "song": "Wild One", "id": "¡Dos!|||Wild One"}, {"album": "¡Dos!", "song": "Makeout Party", "id": "¡Dos!|||Makeout Party"}, {"album": "¡Dos!", "song": "Stray Heart", "id": "¡Dos!|||Stray Heart"}, {"album": "¡Dos!", "song": "Ashley", "id": "¡Dos!|||Ashley"}, {"album": "¡Dos!", "song": "Baby Eyes", "id": "¡Dos!|||Baby Eyes"}, {"album": "¡Dos!", "song": "Lady Cobra", "id": "¡Dos!|||Lady Cobra"}, {"album": "¡Dos!", "song": "Nightlife", "id": "¡Dos!|||Nightlife"}, {"album": "¡Dos!", "song": "Wow! That’s Loud", "id": "¡Dos!|||Wow! That’s Loud"}, {"album": "¡Tré!", "song": "Brutal Love", "id": "¡Tré!|||Brutal Love"}, {"album": "¡Tré!", "song": "Missing You", "id": "¡Tré!|||Missing You"}, {"album": "¡Tré!", "song": "8th Avenue Serenade", "id": "¡Tré!|||8th Avenue Serenade"}, {"album": "¡Tré!", "song": "Drama Queen", "id": "¡Tré!|||Drama Queen"}, {"album": "¡Tré!", "song": "X-Kid", "id": "¡Tré!|||X-Kid"}, {"album": "¡Tré!", "song": "Sex, Drugs & Violence", "id": "¡Tré!|||Sex, Drugs & Violence"}, {"album": "¡Tré!", "song": "A Little Boy Named Train", "id": "¡Tré!|||A Little Boy Named Train"}, {"album": "¡Tré!", "song": "Amanda", "id": "¡Tré!|||Amanda"}, {"album": "¡Tré!", "song": "Walk Away", "id": "¡Tré!|||Walk Away"}, {"album": "¡Tré!", "song": "Dirty Rotten Bastards", "id": "¡Tré!|||Dirty Rotten Bastards"}, {"album": "¡Tré!", "song": "99 Revolutions", "id": "¡Tré!|||99 Revolutions"}, {"album": "¡Tré!", "song": "The Forgotten", "id": "¡Tré!|||The Forgotten"}, {"album": "Revolution Radio", "song": "Somewhere Now", "id": "Revolution Radio|||Somewhere Now"}, {"album": "Revolution Radio", "song": "Bang Bang", "id": "Revolution Radio|||Bang Bang"}, {"album": "Revolution Radio", "song": "Revolution Radio", "id": "Revolution Radio|||Revolution Radio"}, {"album": "Revolution Radio", "song": "Say Goodbye", "id": "Revolution Radio|||Say Goodbye"}, {"album": "Revolution Radio", "song": "Outlaws", "id": "Revolution Radio|||Outlaws"}, {"album": "Revolution Radio", "song": "Bouncing Off the Wall", "id": "Revolution Radio|||Bouncing Off the Wall"}, {"album": "Revolution Radio", "song": "Still Breathing", "id": "Revolution Radio|||Still Breathing"}, {"album": "Revolution Radio", "song": "Youngblood", "id": "Revolution Radio|||Youngblood"}, {"album": "Revolution Radio", "song": "Too Dumb to Die", "id": "Revolution Radio|||Too Dumb to Die"}, {"album": "Revolution Radio", "song": "Troubled Times", "id": "Revolution Radio|||Troubled Times"}, {"album": "Revolution Radio", "song": "Forever Now", "id": "Revolution Radio|||Forever Now"}, {"album": "Revolution Radio", "song": "Ordinary World", "id": "Revolution Radio|||Ordinary World"}, {"album": "Father of All Motherfuckers", "song": "Father of All…", "id": "Father of All Motherfuckers|||Father of All…"}, {"album": "Father of All Motherfuckers", "song": "Fire, Ready, Aim", "id": "Father of All Motherfuckers|||Fire, Ready, Aim"}, {"album": "Father of All Motherfuckers", "song": "Oh Yeah!", "id": "Father of All Motherfuckers|||Oh Yeah!"}, {"album": "Father of All Motherfuckers", "song": "Meet Me on the Roof", "id": "Father of All Motherfuckers|||Meet Me on the Roof"}, {"album": "Father of All Motherfuckers", "song": "I Was a Teenage Teenager", "id": "Father of All Motherfuckers|||I Was a Teenage Teenager"}, {"album": "Father of All Motherfuckers", "song": "Stab You in the Heart", "id": "Father of All Motherfuckers|||Stab You in the Heart"}, {"album": "Father of All Motherfuckers", "song": "Sugar Youth", "id": "Father of All Motherfuckers|||Sugar Youth"}, {"album": "Father of All Motherfuckers", "song": "Junkies on a High", "id": "Father of All Motherfuckers|||Junkies on a High"}, {"album": "Father of All Motherfuckers", "song": "Take the Money and Crawl", "id": "Father of All Motherfuckers|||Take the Money and Crawl"}, {"album": "Father of All Motherfuckers", "song": "Graffitia", "id": "Father of All Motherfuckers|||Graffitia"}, {"album": "Saviors", "song": "The American Dream Is Killing Me", "id": "Saviors|||The American Dream Is Killing Me"}, {"album": "Saviors", "song": "Look Ma, No Brains!", "id": "Saviors|||Look Ma, No Brains!"}, {"album": "Saviors", "song": "Bobby Sox", "id": "Saviors|||Bobby Sox"}, {"album": "Saviors", "song": "One Eyed Bastard", "id": "Saviors|||One Eyed Bastard"}, {"album": "Saviors", "song": "Dilemma", "id": "Saviors|||Dilemma"}, {"album": "Saviors", "song": "1981", "id": "Saviors|||1981"}, {"album": "Saviors", "song": "Goodnight Adeline", "id": "Saviors|||Goodnight Adeline"}, {"album": "Saviors", "song": "Coma City", "id": "Saviors|||Coma City"}, {"album": "Saviors", "song": "Corvette Summer", "id": "Saviors|||Corvette Summer"}, {"album": "Saviors", "song": "Suzie Chapstick", "id": "Saviors|||Suzie Chapstick"}, {"album": "Saviors", "song": "Strange Days Are Here to Stay", "id": "Saviors|||Strange Days Are Here to Stay"}, {"album": "Saviors", "song": "Living in the ’20s", "id": "Saviors|||Living in the ’20s"}, {"album": "Saviors", "song": "Father to a Son", "id": "Saviors|||Father to a Son"}, {"album": "Saviors", "song": "Saviors", "id": "Saviors|||Saviors"}, {"album": "Saviors", "song": "Fancy Sauce", "id": "Saviors|||Fancy Sauce"}, {"album": "Shenanigans", "song": "Suffocate", "id": "Shenanigans|||Suffocate"}, {"album": "Shenanigans", "song": "Desensitized", "id": "Shenanigans|||Desensitized"}, {"album": "Shenanigans", "song": "You Lied", "id": "Shenanigans|||You Lied"}, {"album": "Shenanigans", "song": "Outsider", "id": "Shenanigans|||Outsider"}, {"album": "Shenanigans", "song": "Don’t Want to Fall in Love", "id": "Shenanigans|||Don’t Want to Fall in Love"}, {"album": "Shenanigans", "song": "Scumbag", "id": "Shenanigans|||Scumbag"}, {"album": "Shenanigans", "song": "Tired of Waiting for You", "id": "Shenanigans|||Tired of Waiting for You"}, {"album": "Shenanigans", "song": "Rotting", "id": "Shenanigans|||Rotting"}, {"album": "Shenanigans", "song": "Do Da Da", "id": "Shenanigans|||Do Da Da"}, {"album": "Shenanigans", "song": "On the Wagon", "id": "Shenanigans|||On the Wagon"}, {"album": "Shenanigans", "song": "Ha Ha You’re Dead", "id": "Shenanigans|||Ha Ha You’re Dead"}];
-const ALBUMS = {"39/Smooth": ["Going to Pasalacqua", "16", "Road to Acceptance", "Rest", "Disappearing Boy", "Green Day", "Only of You", "The One I Want", "I Was There", "Dry Ice"], "Kerplunk": ["2000 Light Years Away", "One for the Razorbacks", "Welcome to Paradise", "Christie Road", "Private Ale", "Dominated Love Slave", "One of My Lies", "80", "Android", "No One Knows", "Who Wrote Holden Caulfield?", "Words I Might Have Ate", "Sweet Children", "Best Thing in Town"], "Dookie": ["Burnout", "Having a Blast", "Chump", "Longview", "Welcome to Paradise", "Pulling Teeth", "Basket Case", "She", "Sassafras Roots", "When I Come Around", "Coming Clean", "Emenius Sleepus", "In the End", "F.O.D.", "All by Myself"], "Insomniac": ["Armatage Shanks", "Brat", "Stuck with Me", "Geek Stink Breath", "No Pride", "Bab’s Uvula Who?", "86", "Panic Song", "Stuart and the Ave.", "Brain Stew", "Jaded", "Westbound Sign", "Tight Wad Hill", "Walking Contradiction"], "Nimrod": ["Nice Guys Finish Last", "Hitchin’ a Ride", "The Grouch", "Redundant", "Scattered", "All the Time", "Worry Rock", "Platypus (I Hate You)", "Uptight", "Last Ride In", "Jinx", "Haushinka", "Walking Alone", "Reject", "Take Back", "King for a Day", "Good Riddance (Time of Your Life)", "Prosthetic Head"], "Warning": ["Warning", "Blood, Sex and Booze", "Church on Sunday", "Fashion Victim", "Castaway", "Misery", "Deadbeat Holiday", "Hold On", "Jackass", "Waiting", "Minority", "Macy’s Day Parade"], "American Idiot": ["American Idiot", "Jesus of Suburbia", "Holiday", "Boulevard of Broken Dreams", "Are We the Waiting", "St. Jimmy", "Give Me Novacaine", "She’s a Rebel", "Extraordinary Girl", "Letterbomb", "Wake Me Up When September Ends", "Homecoming", "Whatsername"], "21st Century Breakdown": ["Song of the Century", "21st Century Breakdown", "Know Your Enemy", "¡Viva la Gloria!", "Before the Lobotomy", "Christian’s Inferno", "Last Night on Earth", "East Jesus Nowhere", "Peacemaker", "Last of the American Girls", "Murder City", "¿Viva la Gloria? (Little Girl)", "Restless Heart Syndrome", "Horseshoes and Handgrenades", "The Static Age", "21 Guns", "American Eulogy", "See the Light"], "¡Uno!": ["Nuclear Family", "Stay the Night", "Carpe Diem", "Let Yourself Go", "Kill the DJ", "Fell for You", "Loss of Control", "Troublemaker", "Angel Blue", "Sweet 16", "Rusty James", "Oh Love"], "¡Dos!": ["See You Tonight", "Fuck Time", "Stop When the Red Lights Flash", "Lazy Bones", "Wild One", "Makeout Party", "Stray Heart", "Ashley", "Baby Eyes", "Lady Cobra", "Nightlife", "Wow! That’s Loud"], "¡Tré!": ["Brutal Love", "Missing You", "8th Avenue Serenade", "Drama Queen", "X-Kid", "Sex, Drugs & Violence", "A Little Boy Named Train", "Amanda", "Walk Away", "Dirty Rotten Bastards", "99 Revolutions", "The Forgotten"], "Revolution Radio": ["Somewhere Now", "Bang Bang", "Revolution Radio", "Say Goodbye", "Outlaws", "Bouncing Off the Wall", "Still Breathing", "Youngblood", "Too Dumb to Die", "Troubled Times", "Forever Now", "Ordinary World"], "Father of All Motherfuckers": ["Father of All…", "Fire, Ready, Aim", "Oh Yeah!", "Meet Me on the Roof", "I Was a Teenage Teenager", "Stab You in the Heart", "Sugar Youth", "Junkies on a High", "Take the Money and Crawl", "Graffitia"], "Saviors": ["The American Dream Is Killing Me", "Look Ma, No Brains!", "Bobby Sox", "One Eyed Bastard", "Dilemma", "1981", "Goodnight Adeline", "Coma City", "Corvette Summer", "Suzie Chapstick", "Strange Days Are Here to Stay", "Living in the ’20s", "Father to a Son", "Saviors", "Fancy Sauce"], "Shenanigans": ["Suffocate", "Desensitized", "You Lied", "Outsider", "Don’t Want to Fall in Love", "Scumbag", "Tired of Waiting for You", "Rotting", "Do Da Da", "On the Wagon", "Ha Ha You’re Dead"]};
-const STORAGE_KEY = 'green_day_ranker_stable_v1';
-const TOTAL = SONGS.length;
-const el = {leftSong:document.getElementById('leftSong'),rightSong:document.getElementById('rightSong'),leftMeta:document.getElementById('leftMeta'),rightMeta:document.getElementById('rightMeta'),leftPick:document.getElementById('leftPick'),rightPick:document.getElementById('rightPick'),progressText:document.getElementById('progressText'),progressFill:document.getElementById('progressFill'),progressDetail:document.getElementById('progressDetail'),compareCount:document.getElementById('compareCount'),placedCount:document.getElementById('placedCount'),currentStatus:document.getElementById('currentStatus'),rankingList:document.getElementById('rankingList'),doneBox:document.getElementById('doneBox'),albumInfo:document.getElementById('albumInfo'),undoBtn:document.getElementById('undoBtn'),restartBtn:document.getElementById('restartBtn'),exportTxtBtn:document.getElementById('exportTxtBtn'),exportJsonBtn:document.getElementById('exportJsonBtn')};
-el.albumInfo.innerHTML = Object.entries(ALBUMS).map(([album,list])=>`${album} (${list.length})`).join('<br>');
+const STORAGE_KEY = "green_day_ranker_lite_v1";
 let state = null;
-function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function createState(){return {queue:shuffle(SONGS),ranked:[],current:null,compareIndex:0,comparisons:0,lastAction:null,complete:false};}
-function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const parsed=JSON.parse(raw);if(!parsed||!Array.isArray(parsed.queue)||!Array.isArray(parsed.ranked))return null;return parsed;}catch{return null;}}
-function save(){localStorage.setItem(STORAGE_KEY, JSON.stringify(state));}
-function beginNextSong(){if(state.ranked.length===0&&state.queue.length>0)state.ranked.push(state.queue.shift());if(state.queue.length===0){state.current=null;state.complete=true;render();save();return;}state.current=state.queue.shift();state.compareIndex=state.ranked.length-1;render();save();}
-function chooseCurrent(){if(!state.current||state.complete)return;state.lastAction=JSON.stringify(state);state.comparisons+=1;if(state.compareIndex<0){state.ranked.unshift(state.current);state.current=null;beginNextSong();return;}state.compareIndex-=1;if(state.compareIndex<0){state.ranked.unshift(state.current);state.current=null;beginNextSong();}else{render();save();}}
-function chooseRanked(){if(!state.current||state.complete)return;state.lastAction=JSON.stringify(state);state.comparisons+=1;state.ranked.splice(state.compareIndex+1,0,state.current);state.current=null;beginNextSong();}
-function undo(){if(!state.lastAction)return;state=JSON.parse(state.lastAction);render();save();}
-function restart(){if(!confirm('Restart and erase saved progress for this ranker?'))return;localStorage.removeItem(STORAGE_KEY);state=createState();beginNextSong();}
-function exportFile(name,text,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
-function exportTxt(){const lines=state.ranked.map((x,i)=>`${i+1}. ${x.song} — ${x.album}`);exportFile('green-day-ranking-stable.txt',lines.join('
-'),'text/plain;charset=utf-8');}
-function exportJson(){const data={totalSongs:state.ranked.length,comparisons:state.comparisons,ranking:state.ranked.map((x,i)=>({rank:i+1,song:x.song,album:x.album}))};exportFile('green-day-ranking-stable.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');}
-function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
-function progressPct(){const placed=state.ranked.length;const total=Math.max(1,TOTAL);let within=0;if(state.current&&placed>0)within=(placed-1-Math.max(-1,state.compareIndex))/Math.max(1,placed);return Math.max(0,Math.min(100,((placed+within)/total)*100));}
-function renderList(){if(!state.ranked.length){el.rankingList.innerHTML='<div class="row"><div>—</div><div>No songs ranked yet.</div><div class="album"></div></div>';return;}el.rankingList.innerHTML=state.ranked.map((x,i)=>`<div class="row"><div>#${i+1}</div><div>${esc(x.song)}</div><div class="album">${esc(x.album)}</div></div>`).join('');}
-function render(){const p=progressPct();el.progressText.textContent=`${p.toFixed(1)}%`;el.progressFill.style.width=`${p}%`;el.compareCount.textContent=String(state.comparisons);el.placedCount.textContent=`${state.ranked.length} / ${TOTAL}`;if(state.complete){el.leftSong.textContent='Finished';el.rightSong.textContent='Ranking complete';el.leftMeta.textContent='Your full list is ready.';el.rightMeta.textContent='You can export it or restart.';el.leftPick.disabled=true;el.rightPick.disabled=true;el.currentStatus.textContent='Done.';el.progressDetail.textContent=`All ${TOTAL} songs have been placed.`;el.doneBox.classList.add('show');}else{el.doneBox.classList.remove('show');el.leftPick.disabled=false;el.rightPick.disabled=false;const compare=state.ranked[state.compareIndex];el.leftSong.textContent=state.current?state.current.song:'Loading…';el.rightSong.textContent=compare?compare.song:'Top of list';el.leftMeta.textContent=state.current?`Album: ${state.current.album}`:'';el.rightMeta.textContent=compare?`Album: ${compare.album}`:'Pick the left song to place it at #1';el.currentStatus.textContent=state.current?`Placing "${state.current.song}"`:'Preparing next song';el.progressDetail.textContent=state.current&&compare?`Choose your favorite. If you pick "${state.current.song}", it moves higher in the ranking. If you pick "${compare.song}", the current song is placed just below it.`:'Choose the left song to place it at the very top.';}renderList();}
-el.leftPick.addEventListener('click',chooseCurrent);el.rightPick.addEventListener('click',chooseRanked);el.undoBtn.addEventListener('click',undo);el.restartBtn.addEventListener('click',restart);el.exportTxtBtn.addEventListener('click',exportTxt);el.exportJsonBtn.addEventListener('click',exportJson);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();chooseCurrent();}else if(e.key==='ArrowRight'){e.preventDefault();chooseRanked();}else if(e.key.toLowerCase()==='u'){e.preventDefault();undo();}else if(e.key.toLowerCase()==='r'){e.preventDefault();restart();}});
-state=load()||createState();if(!state.complete&&!state.current)beginNextSong();else render();
-</script></body></html>
+
+const leftSong = document.getElementById("leftSong");
+const rightSong = document.getElementById("rightSong");
+const leftMeta = document.getElementById("leftMeta");
+const rightMeta = document.getElementById("rightMeta");
+const placedEl = document.getElementById("placed");
+const comparisonsEl = document.getElementById("comparisons");
+const progressEl = document.getElementById("progress");
+const statusText = document.getElementById("statusText");
+const outputWrap = document.getElementById("outputWrap");
+const outputBox = document.getElementById("outputBox");
+const doneBox = document.getElementById("doneBox");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+function createState(){
+  return {queue:shuffle(SONGS), ranked:[], current:null, compareIndex:0, comparisons:0, complete:false};
+}
+function startNext(){
+  if(state.ranked.length===0 && state.queue.length>0){ state.ranked.push(state.queue.shift()); }
+  if(state.queue.length===0){ state.current=null; state.complete=true; render(); return; }
+  state.current = state.queue.shift();
+  state.compareIndex = state.ranked.length - 1;
+  render();
+}
+function chooseLeft(){
+  if(state.complete || !state.current) return;
+  state.comparisons += 1;
+  state.compareIndex -= 1;
+  if(state.compareIndex < 0){ state.ranked.unshift(state.current); state.current=null; startNext(); }
+  else { render(); }
+}
+function chooseRight(){
+  if(state.complete || !state.current) return;
+  state.comparisons += 1;
+  state.ranked.splice(state.compareIndex + 1, 0, state.current);
+  state.current = null;
+  startNext();
+}
+function render(){
+  placedEl.textContent = String(state.ranked.length);
+  comparisonsEl.textContent = String(state.comparisons);
+  progressEl.textContent = Math.round((state.ranked.length / SONGS.length) * 100) + "%";
+  if(state.complete){
+    leftSong.textContent = "Finished";
+    rightSong.textContent = "Ranking complete";
+    leftMeta.textContent = "Your list is ready.";
+    rightMeta.textContent = "Use Show current ranking or Export ranking.";
+    doneBox.classList.add("show");
+    statusText.textContent = "All songs placed.";
+    return;
+  }
+  doneBox.classList.remove("show");
+  const compare = state.ranked[state.compareIndex];
+  leftSong.textContent = state.current ? state.current.song : "Loading…";
+  leftMeta.textContent = state.current ? "Album: " + state.current.album : "";
+  rightSong.textContent = compare ? compare.song : "Loading…";
+  rightMeta.textContent = compare ? "Album: " + compare.album : "";
+  statusText.textContent = state.current
+    ? 'Pick your favorite. Choosing "' + state.current.song + '" moves it higher. Choosing "' + compare.song + '" places the current song below it.'
+    : "Loading next comparison…";
+}
+function formatRanking(){
+  return state.ranked.map((x,i)=> (i+1) + ". " + x.song + " — " + x.album).join("\n");
+}
+function showRanking(){ outputWrap.classList.add("show"); outputBox.value = formatRanking(); }
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); statusText.textContent = "Progress saved in this browser."; }
+  catch(e){ statusText.textContent = "Could not save progress in this browser."; }
+}
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw){ statusText.textContent = "No saved progress found."; return; }
+    const parsed = JSON.parse(raw);
+    if(!parsed || !Array.isArray(parsed.queue) || !Array.isArray(parsed.ranked)){ statusText.textContent = "Saved progress is invalid."; return; }
+    state = parsed; render(); statusText.textContent = "Saved progress loaded.";
+  } catch(e){ statusText.textContent = "Could not load saved progress."; }
+}
+function exportRanking(){
+  const text = formatRanking();
+  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "green-day-ranking-lite.txt";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function restart(){ state = createState(); outputWrap.classList.remove("show"); outputBox.value = ""; startNext(); statusText.textContent = "Started over with a new shuffled order."; }
+
+document.getElementById("leftPick").addEventListener("click", chooseLeft);
+document.getElementById("rightPick").addEventListener("click", chooseRight);
+document.getElementById("showBtn").addEventListener("click", showRanking);
+document.getElementById("saveBtn").addEventListener("click", saveProgress);
+document.getElementById("loadBtn").addEventListener("click", loadProgress);
+document.getElementById("exportBtn").addEventListener("click", exportRanking);
+document.getElementById("restartBtn").addEventListener("click", restart);
+document.addEventListener("keydown", (e)=>{ if(e.key==="ArrowLeft"){e.preventDefault();chooseLeft();} if(e.key==="ArrowRight"){e.preventDefault();chooseRight();} });
+
+state = createState();
+startNext();
+</script>
+</body>
+</html>
